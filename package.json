@@ -68,7 +68,6 @@
     }
   },
   "publishConfig": {
-    "access": "public",
-    "registry": "https://registry.npmjs.org/"
+    "@PierluigiGreto:registry": "https://npm.pkg.github.com"
   }
 }
