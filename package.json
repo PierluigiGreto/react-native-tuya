@@ -36,9 +36,9 @@
     "singleQuote": true,
     "trailingComma": "es5"
   },
-  "name": "@PierluigiGreto/react-native-tuya",
+  "name": "@kaarot_kalel_90/react-native-tuya",
   "description": "React Native bindings for the Tuya SDK",
-  "homepage": "https://github.com/PierluigiGreto/react-native-tuya#readme",
+  "homepage": "https://github.com/kaarot_kalel_90/react-native-tuya#readme",
   "author": "Kees Kluskens",
   "module": "dist/react-native-tuya.esm.js",
   "devDependencies": {
@@ -66,8 +66,5 @@
     "commitizen": {
       "path": "./node_modules/cz-conventional-changelog"
     }
-  },
-  "publishConfig": {
-    "@PierluigiGreto:registry": "https://npm.pkg.github.com"
   }
 }
