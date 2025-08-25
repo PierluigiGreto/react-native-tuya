@@ -12,7 +12,7 @@ Pod::Spec.new do |s|
   s.homepage     = package['homepage']
   s.platforms    = { :ios => "12.0" }
 
-  s.source       = { :git => "https://github.com/kaarot_kalel_90/react-native-tuya.git", :tag => "v#{s.version}" }
+  s.source       = { :git => "https://github.com/PierluigiGreto/react-native-tuya.git", :tag => "v#{s.version}" }
   s.source_files  = "ios/**/*.{h,m}"
 
   s.dependency 'React'

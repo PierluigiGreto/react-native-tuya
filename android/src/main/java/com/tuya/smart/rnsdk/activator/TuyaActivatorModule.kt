@@ -1,4 +1,5 @@
 package com.tuya.smart.rnsdk.activator
+import android.util.Log
 
 import android.content.Intent
 import android.provider.Settings
@@ -15,6 +16,8 @@ import com.thingclips.smart.sdk.api.IThingSmartActivatorListener
 import com.thingclips.smart.sdk.bean.DeviceBean
 import com.thingclips.smart.sdk.bean.MultiModeActivatorBean
 import com.thingclips.smart.sdk.enums.ActivatorModelEnum
+import com.thingclips.smart.android.ble.api.LeScanSetting
+
 import com.tuya.smart.rnsdk.utils.*
 import com.tuya.smart.rnsdk.utils.Constant.HOMEID
 import com.tuya.smart.rnsdk.utils.Constant.PASSWORD
@@ -34,8 +37,19 @@ class TuyaActivatorModule(reactContext: ReactApplicationContext) : ReactContextB
 
   @ReactMethod
   fun startBluetoothScan(promise: Promise) {
-    ThingHomeSdk.getBleOperator().startLeScan(60000, ScanType.SINGLE
-    ) { bean -> promise.resolve(TuyaReactUtils.parseToWritableMap(bean)) };
+    val scanSetting = LeScanSetting.Builder().apply {
+      setTimeout(60000)
+      addScanType(ScanType.SINGLE) // Scans for Bluetooth LE devices
+    }.build()
+    Log.e("PIERRRR", "start scann");
+    ThingHomeSdk.getBleOperator().startLeScan(scanSetting
+    ) { bean -> 
+        
+        
+        Log.e("PIERRRR", "start scann ENDDDDD");
+
+        promise.resolve(TuyaReactUtils.parseToWritableMap(bean)) };
+
   }
 
   @ReactMethod
