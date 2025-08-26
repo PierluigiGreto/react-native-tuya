@@ -42,12 +42,18 @@ export function stopConfig() {
   return tuya.stopConfig();
 }
 
-export function startBluetoothScan() {
+
+export function startLeScan(timeout: number = 30000) {
   if (Platform.OS === 'ios') {
     return tuyaBLEScanner.startBluetoothScan();
   }
-  return tuya.startBluetoothScan();
+  return tuya.startLeScan(timeout);
 }
+
+export function stopLeScan() {
+  return tuya.stopBluetoothScan();
+}
+
 
 export function initBluetoothDualModeActivator(
   params: InitBluetoothActivatorParams

@@ -17,6 +17,8 @@ import com.thingclips.smart.sdk.bean.DeviceBean
 import com.thingclips.smart.sdk.bean.MultiModeActivatorBean
 import com.thingclips.smart.sdk.enums.ActivatorModelEnum
 import com.thingclips.smart.android.ble.api.LeScanSetting
+import com.thingclips.smart.android.ble.api.BleScanResponse
+import com.thingclips.smart.android.ble.api.ScanDeviceBean
 
 import com.tuya.smart.rnsdk.utils.*
 import com.tuya.smart.rnsdk.utils.Constant.HOMEID
@@ -35,22 +37,38 @@ class TuyaActivatorModule(reactContext: ReactApplicationContext) : ReactContextB
     return "TuyaActivatorModule"
   }
 
+
+
   @ReactMethod
-  fun startBluetoothScan(promise: Promise) {
-    val scanSetting = LeScanSetting.Builder().apply {
-      setTimeout(60000)
-      addScanType(ScanType.SINGLE) // Scans for Bluetooth LE devices
-    }.build()
-    Log.e("PIERRRR", "start scann");
-    ThingHomeSdk.getBleOperator().startLeScan(scanSetting
-    ) { bean -> 
-        
-        
-        Log.e("PIERRRR", "start scann ENDDDDD");
+    fun startLeScan(timeout: Int) {
+        val scanSetting = LeScanSetting.Builder().setTimeout(timeout.toLong()).addScanType(ScanType.SINGLE).build();
+        Log.e("PIERRRR", "NEWWW with event start scann GIANNN" + timeout);
 
-        promise.resolve(TuyaReactUtils.parseToWritableMap(bean)) };
+        ThingHomeSdk.getBleOperator().startLeScan(scanSetting
+        ) { bean ->
 
-  }
+            Log.e("PIERRRR", "NEWWW start scann bean");
+
+            val payload: WritableMap = Arguments.createMap()
+            payload.putString("id", bean.id)
+            payload.putString("name", bean.name)
+            payload.putString("mac", bean.mac)
+            payload.putInt("rssi", bean.rssi)
+            payload.putString("address", bean.address)
+            payload.putString("uuid", bean.uuid)
+            payload.putInt("deviceType", bean.deviceType)
+            payload.putString("productId", bean.productId)
+            // *** ADDED for more context ***
+            payload.putString("configType", bean.configType) // 'config_type_single' or 'config_type_wifi'
+            payload.putBoolean("isBind", bean.isbind)
+            payload.putInt("flag", bean.flag) // Bit flags for device capabilities
+            //promise.resolve(TuyaReactUtils.parseToWritableMap(payload))
+            TuyaReactUtils.sendEvent(reactApplicationContext, "onLeScan", payload)
+            Log.e("PIERRRR", "NEWWW start sendEvent");
+
+        }
+    }
+
 
   @ReactMethod
   fun stopBluetoothScan() {
