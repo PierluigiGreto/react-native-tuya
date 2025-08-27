@@ -1,5 +1,5 @@
 package com.tuya.smart.rnsdk.activator
-
+import android.util.Log
 import android.content.Intent
 import android.provider.Settings
 import com.facebook.react.bridge.*
@@ -12,8 +12,10 @@ import com.thingclips.smart.sdk.api.IMultiModeActivatorListener
 import com.thingclips.smart.sdk.api.IThingActivator
 import com.thingclips.smart.sdk.api.IThingActivatorGetToken
 import com.thingclips.smart.sdk.api.IThingSmartActivatorListener
+import com.thingclips.smart.sdk.api.IBleActivatorListener
 import com.thingclips.smart.sdk.bean.DeviceBean
 import com.thingclips.smart.sdk.bean.MultiModeActivatorBean
+import com.thingclips.smart.sdk.bean.BleActivatorBean
 import com.thingclips.smart.sdk.enums.ActivatorModelEnum
 import com.tuya.smart.rnsdk.utils.*
 import com.tuya.smart.rnsdk.utils.Constant.HOMEID
@@ -90,6 +92,39 @@ class TuyaActivatorModule(reactContext: ReactApplicationContext) : ReactContextB
     }
   }
 
+
+  @ReactMethod
+    fun startBleDevicePairing(params: ReadableMap, promise: Promise) {
+
+      ThingHomeSdk.getBleOperator().startLeScan(60000, ScanType.SINGLE
+      ) { bean ->
+        val bleActivatorBean = BleActivatorBean(bean);
+
+        bleActivatorBean.homeId = params.getDouble("homeId").toLong();
+        bleActivatorBean.uuid = bean.getUuid();
+        bleActivatorBean.deviceType = bean.getDeviceType();
+        bleActivatorBean.productId = bean.getProductId();
+        bleActivatorBean.address = bean.getAddress();
+        //bleActivatorBean.isShare = ((bean.getFlag() >> 2) & 1) == 1;
+        Log.e("PIERFRRR", "starting ble activator");
+        Log.e("PIERFRRR", "homeId " + bleActivatorBean.homeId);
+        Log.e("PIERFRRR", "uuid " + bleActivatorBean.uuid);
+        Log.e("PIERFRRR", "deviceType " + bleActivatorBean.deviceType);
+        Log.e("PIERFRRR", "productId " + bleActivatorBean.productId);
+
+
+
+        ThingHomeSdk.getActivator().newBleActivator().startActivator(bleActivatorBean, object : IBleActivatorListener {
+            override fun onSuccess(deviceBean: DeviceBean?) {
+                promise.resolve(TuyaReactUtils.parseToWritableMap(deviceBean))
+            }
+
+            override fun onFailure(code: Int, msg: String?, handle: Any?) {
+                promise.reject(code.toString(), msg)
+            }
+        });
+      }
+    }
 
   @ReactMethod
   fun getCurrentWifi(params: ReadableMap, successCallback: Callback,

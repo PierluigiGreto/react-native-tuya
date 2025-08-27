@@ -27,6 +27,10 @@ export type InitActivatorParams = {
 
 export interface InitBluetoothActivatorParams {
   deviceId?: string;
+  uuid?: string;
+  deviceType?: number;
+  productId?: string;
+  timeout?: number;
   homeId: number;
   ssid: string;
   password: string;
@@ -56,6 +60,16 @@ export function initBluetoothDualModeActivator(
     return tuyaBLEActivator.initActivator(params);
   }
   return tuya.initBluetoothDualModeActivator(params);
+}
+
+
+export function startBleDevicePairing(
+  params: InitBluetoothActivatorParams
+): Promise<DeviceBean> {
+  if (Platform.OS === 'ios') {
+    return tuyaBLEActivator.initActivator(params); //TODO check if for ios is working!
+  }
+  return tuya.startBleDevicePairing(params);
 }
 
 export function getCurrentWifi(
