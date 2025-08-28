@@ -45,7 +45,13 @@ class TuyaActivatorModule(reactContext: ReactApplicationContext) : ReactContextB
     ThingHomeSdk.getBleOperator().stopLeScan();
   }
 
-
+  /**
+     * This funtion is used to pair a config_type_wifi device (a device that has ble and wifi connection, usually the gateway )
+     * @param uuid: device uuid
+     * @param homeId: home id
+     * @param ssid: network wifi name
+     * @param password: network wifi password
+  **/
   @ReactMethod
   fun initBluetoothDualModeActivator(params: ReadableMap, promise: Promise) {
     if (ReactParamsCheck.checkParams(arrayOf(HOMEID, SSID, PASSWORD), params)) {
@@ -92,7 +98,14 @@ class TuyaActivatorModule(reactContext: ReactApplicationContext) : ReactContextB
     }
   }
 
-
+  /**
+     * This funtion is used to pair a config_type_single device (a device that has only ble connection, usually the smartlock )
+     * WARNING: if you use this function, the lock cannot be controlled by the gateway. If you want the lock to be controlled by the gateway you need to use the MESH activator
+     * @param uuid: device uuid
+     * @param homeId: home id
+     * @param deviceType: network wifi name
+     * @param productId: network wifi password
+  **/
   @ReactMethod
     fun startBleDevicePairing(params: ReadableMap, promise: Promise) {
 
@@ -106,11 +119,6 @@ class TuyaActivatorModule(reactContext: ReactApplicationContext) : ReactContextB
         bleActivatorBean.productId = bean.getProductId();
         bleActivatorBean.address = bean.getAddress();
         //bleActivatorBean.isShare = ((bean.getFlag() >> 2) & 1) == 1;
-        Log.e("PIERFRRR", "starting ble activator");
-        Log.e("PIERFRRR", "homeId " + bleActivatorBean.homeId);
-        Log.e("PIERFRRR", "uuid " + bleActivatorBean.uuid);
-        Log.e("PIERFRRR", "deviceType " + bleActivatorBean.deviceType);
-        Log.e("PIERFRRR", "productId " + bleActivatorBean.productId);
 
 
 
