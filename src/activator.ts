@@ -35,7 +35,10 @@ export interface InitBluetoothActivatorParams {
   ssid: string;
   password: string;
 }
-
+export interface newGwSubDevActivatorParams {
+  deviceId: string; //gateway id
+  time?: number; // in seconds, default 100
+}
 export function initActivator(
   params: InitActivatorParams
 ): Promise<DeviceDetailResponse> {
@@ -60,6 +63,16 @@ export function initBluetoothDualModeActivator(
     return tuyaBLEActivator.initActivator(params);
   }
   return tuya.initBluetoothDualModeActivator(params);
+}
+
+
+export function newGwSubDevActivator(
+  params: newGwSubDevActivatorParams
+): Promise<DeviceBean> {
+  if (Platform.OS === 'ios') {
+    return tuyaBLEActivator.newGwSubDevActivator(params);
+  }
+  return tuya.newGwSubDevActivator(params);
 }
 
 

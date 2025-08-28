@@ -226,7 +226,8 @@ class TuyaActivatorModule(reactContext: ReactApplicationContext) : ReactContextB
           }
         })
 
-      mTuyaGWActivator = ThingHomeSdk.getActivatorInstance().newGwSubDevActivator(builder)
+      ThingHomeSdk.getActivatorInstance().newGwSubDevActivator(builder).start()
+      
     }
   }
 
