@@ -40,6 +40,12 @@ RCT_EXPORT_METHOD(startBluetoothScan:(RCTPromiseResolveBlock)resolver rejecter:(
   [[ThingSmartBLEManager sharedInstance] startListening:YES];
 }
 
+RCT_EXPORT_METHOD(stopBluetoothScan:) {
+
+  [[ThingSmartBLEManager sharedInstance] stopListening:YES];
+}
+
+
 - (void)didDiscoveryDeviceWithDeviceInfo:(ThingBLEAdvModel *)deviceInfo {
   if (scannerInstance.promiseResolveBlock) {
     self.promiseResolveBlock([deviceInfo yy_modelToJSONObject]);

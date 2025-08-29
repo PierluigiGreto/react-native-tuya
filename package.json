@@ -1,5 +1,5 @@
 {
-  "version": "1.0.78-RC.2",
+  "version": "1.0.79-RC.2",
   "license": "MIT",
   "private": false,
   "main": "dist/index.js",
